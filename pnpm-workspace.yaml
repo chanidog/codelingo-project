@@ -1,0 +1,40 @@
+allowBuilds:
+  esbuild: true
+  lightningcss: true
+  better-sqlite3: true
+  '@google/genai': true
+  protobufjs: true
+  unrs-resolver: true
+skills:
+  dirs:
+    - .opencode/skills
+permissions:
+  '@tanstack/ai':
+    skills: true
+  '@tanstack/devtools-event-client':
+    skills: true
+  '@tanstack/devtools-vite':
+    skills: true
+  '@tanstack/match-sorter-utils':
+    skills: true
+  '@tanstack/react-router':
+    skills: true
+  '@tanstack/react-start':
+    skills: true
+  '@tanstack/react-table':
+    skills: true
+  dotenv:
+    skills: true
+onlyBuiltDependencies:
+  - esbuild
+  - lightningcss
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@1.4.0
+  vite-plus: 1.4.0
+overrides:
+  vite@*: 'catalog:'
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: '*'
