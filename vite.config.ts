@@ -266,7 +266,6 @@ const config = defineConfig({
       'pnpm-lock.yaml',
       'yarn.lock',
       'src/db/auth-schema.ts',
-      'src/components/ui/**',
     ],
   },
   resolve: { tsconfigPaths: true },

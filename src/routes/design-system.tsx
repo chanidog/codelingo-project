@@ -26,10 +26,14 @@ const colorTokens = [
 
 const buttonVariants = [
   'default',
+  'primary',
+  'primaryOutline',
   'secondary',
+  'secondaryOutline',
   'outline',
   'ghost',
   'destructive',
+  'destructiveOutline',
   'link',
 ] as const
 
