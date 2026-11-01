@@ -22,8 +22,11 @@
     "prepare": "vp config"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@faker-js/faker": "^10.3.0",
     "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/nunito": "^5.3.0",
     "@neondatabase/serverless": "^1.0.2",
     "@t3-oss/env-core": "^0.13.10",
     "@tailwindcss/vite": "^4.1.18",
@@ -72,6 +75,7 @@
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/devtools-event-client": "0.5.1",
     "@tanstack/devtools-vite": "0.8.6",
+    "@tanstack/intent": "^0.5.6",
     "@tanstack/router-cli": "^1.132.0",
     "@types/node": "^22.10.2",
     "@types/pg": "^8.15.6",
@@ -85,5 +89,11 @@
     "typescript": "^6.0.2",
     "vite": "catalog:",
     "vite-plus": "catalog:"
+  },
+  "intent": {
+    "skills": [
+      "@tanstack/*",
+      "dotenv"
+    ]
   }
 }

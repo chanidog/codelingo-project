@@ -260,6 +260,7 @@ const config = defineConfig({
     trailingComma: 'all',
     printWidth: 80,
     sortPackageJson: false,
+    sortTailwindcss: true,
     ignorePatterns: [
       'package-lock.json',
       'pnpm-lock.yaml',
