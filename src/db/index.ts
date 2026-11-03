@@ -1,10 +1,13 @@
-import { drizzle } from 'drizzle-orm/node-postgres'
+import { neon } from '@neondatabase/serverless'
+import { drizzle } from 'drizzle-orm/neon-http'
 
 import { serverEnv } from '#/env/server-env'
 
-import * as authSchema from './auth-schema.ts'
-import * as appSchema from './schema.ts'
+import { authRelations } from './schema/auth'
 
-export const db = drizzle(serverEnv.DATABASE_URL, {
-  schema: { ...appSchema, ...authSchema },
+const sql = neon(serverEnv.DATABASE_URL)
+
+export const db = drizzle({
+  client: sql,
+  relations: { ...authRelations },
 })

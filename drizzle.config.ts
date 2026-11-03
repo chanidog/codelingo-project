@@ -5,7 +5,7 @@ import { serverEnv } from './src/env/server-env.ts'
 
 export default defineConfig({
   out: './drizzle',
-  schema: ['./src/db/schema.ts', './src/db/auth-schema.ts'],
+  schema: './src/db/schema',
   dialect: 'postgresql',
   dbCredentials: {
     url: serverEnv.DATABASE_URL,
