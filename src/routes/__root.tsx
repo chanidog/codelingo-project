@@ -13,6 +13,7 @@ import { ThemeProvider } from '#/components/theme-provider'
 import appCss from '../styles.css?url'
 
 import type { QueryClient } from '@tanstack/react-query'
+import { a11yDevtoolsPlugin } from '@tanstack/devtools-a11y/react'
 
 interface MyRouterContext {
   queryClient: QueryClient
@@ -53,6 +54,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           {children}
         </ThemeProvider>
         <TanStackDevtools
+          eventBusConfig={{ connectToServerBus: true }}
           config={{
             position: 'bottom-right',
           }}
@@ -62,6 +64,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               render: <TanStackRouterDevtoolsPanel />,
             },
             TanStackQueryDevtools,
+            a11yDevtoolsPlugin(),
           ]}
         />
         <Scripts />
