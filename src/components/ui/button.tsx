@@ -8,23 +8,23 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-primary text-primary-foreground hover:bg-primary/80 bg-background hover:bg-[oklch(from_var(--border)_calc(l+0.02)_c_h)] dark:hover:bg-border/40 text-foreground border-border border-2 border-b-4 active:border-b-2',
+          'border-border border-2 border-b-4 bg-background shadow-xs hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground focus-visible:ring-ring/20 dark:border-input dark:bg-input/30 dark:hover:bg-input/50 active:border-b-2',
         outline:
-          'border-border bg-background shadow-xs hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
+          'border-border border-2 bg-transparent shadow-xs hover:bg-muted hover:text-foreground focus-visible:ring-ring/20 aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:hover:bg-input/50',
         primary:
           'bg-primary text-primary-foreground hover:bg-[color-mix(in_srgb,var(--primary),white_20%)] border-[oklch(from_var(--primary)_calc(l_-_0.16)_c_h)] border-0 border-b-4 active:border-b-0 aria-expanded:bg-primary aria-expanded:text-primary-foreground focus-visible:border-primary/40 focus-visible:border-b-[oklch(from_var(--primary)_calc(l_-_0.16)_c_h)] focus-visible:ring-primary/20 dark:focus-visible:ring-primary/40',
         primaryOutline:
-          'bg-background text-primary hover:bg-border/50 aria-expanded:bg-background aria-expanded:text-primary focus-visible:border-primary/40 focus-visible:ring-primary/20 dark:focus-visible:ring-primary/40',
+          'bg-transparent text-primary border-0 hover:bg-border/50 aria-expanded:bg-background aria-expanded:text-primary focus-visible:border-primary/40 focus-visible:ring-primary/20 dark:focus-visible:ring-primary/40',
         secondary:
           'bg-secondary text-secondary-foreground hover:bg-[color-mix(in_srgb,var(--secondary),white_28%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground border-[oklch(from_var(--secondary)_calc(l_-_0.16)_c_h)] border-0 border-b-4 active:border-b-0 focus-visible:border-secondary/40 focus-visible:border-b-[oklch(from_var(--secondary)_calc(l_-_0.16)_c_h)] focus-visible:ring-secondary/20 dark:focus-visible:ring-secondary/40',
         secondaryOutline:
-          'bg-background text-secondary hover:bg-border/50 aria-expanded:bg-background aria-expanded:text-secondary focus-visible:border-secondary/40 focus-visible:ring-secondary/20 dark:focus-visible:ring-secondary/40',
+          'bg-transparent text-secondary border-0 hover:bg-border/50 aria-expanded:bg-background aria-expanded:text-secondary focus-visible:border-secondary/40 focus-visible:ring-secondary/20 dark:focus-visible:ring-secondary/40',
         ghost:
-          'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
+          'bg-transparent border-0 hover:bg-border/50 hover:text-foreground aria-expanded:bg-background aria-expanded:text-foreground',
         destructive:
           'bg-destructive text-destructive-foreground hover:bg-[color-mix(in_srgb,var(--destructive),white_16%)] border-[oklch(from_var(--destructive)_calc(l_-_0.20)_c_h)] border-0 border-b-4 active:border-b-0 focus-visible:border-destructive/40 focus-visible:border-b-[oklch(from_var(--destructive)_calc(l_-_0.20)_c_h)] focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40',
         destructiveOutline:
-          'bg-background text-destructive hover:bg-border/50 aria-expanded:bg-destructive/10 aria-expanded:text-destructive focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40',
+          'bg-transparent text-destructive border-0 hover:bg-border/50 aria-expanded:bg-destructive/10 aria-expanded:text-destructive focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
