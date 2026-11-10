@@ -3,12 +3,7 @@
     "servers": {
       "drizzle": {
         "type": "local",
-        "command": [
-          "pnpm",
-          "exec",
-          "drizzle-kit",
-          "mcp"
-        ]
+        "command": ["pnpm", "exec", "drizzle-kit", "mcp"]
       }
     }
   }
