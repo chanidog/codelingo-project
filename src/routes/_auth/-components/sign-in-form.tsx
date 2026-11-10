@@ -56,7 +56,7 @@ export const handleForm = createServerFn({
       }
     }
 
-    return redirect({ to: '/' })
+    return redirect({ to: '/home' })
   })
 
 export function SignInForm({
@@ -101,7 +101,7 @@ export function SignInForm({
           </Link>
           <h1 className="text-xl font-bold">Welcome to Codelingo</h1>
           <FieldDescription>
-            Don&apos;t have an account? <Link to=".">Sign up</Link>
+            Don&apos;t have an account? <Link to="/sign-up">Sign up</Link>
           </FieldDescription>
         </div>
         <form
@@ -238,6 +238,7 @@ export function SignInForm({
           </Button>
         </Field>
       </FieldGroup>
+      {/* TODO: add TOS and Privacy Policy pages */}
       <FieldDescription className="px-6 text-center">
         By clicking continue, you agree to our{' '}
         <Link to=".">Terms of Service</Link> and{' '}
