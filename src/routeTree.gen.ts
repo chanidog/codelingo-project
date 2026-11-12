@@ -14,6 +14,8 @@ import { Route as AppLayoutRouteImport } from './routes/_app/layout'
 import { Route as AuthLayoutRouteImport } from './routes/_auth/layout'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as AppHomeRouteImport } from './routes/_app/home'
+import { Route as AppLeaderboardsRouteImport } from './routes/_app/leaderboards'
+import { Route as AppShopRouteImport } from './routes/_app/shop'
 import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
 import { Route as AuthSignUpRouteImport } from './routes/_auth/sign-up'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -41,6 +43,16 @@ const AppHomeRoute = AppHomeRouteImport.update({
   path: '/home',
   getParentRoute: () => AppLayoutRoute,
 } as any)
+const AppLeaderboardsRoute = AppLeaderboardsRouteImport.update({
+  id: '/leaderboards',
+  path: '/leaderboards',
+  getParentRoute: () => AppLayoutRoute,
+} as any)
+const AppShopRoute = AppShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => AppLayoutRoute,
+} as any)
 const AuthSignInRoute = AuthSignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
@@ -61,6 +73,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/design-system': typeof DesignSystemRoute
   '/home': typeof AppHomeRoute
+  '/leaderboards': typeof AppLeaderboardsRoute
+  '/shop': typeof AppShopRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -69,6 +83,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/design-system': typeof DesignSystemRoute
   '/home': typeof AppHomeRoute
+  '/leaderboards': typeof AppLeaderboardsRoute
+  '/shop': typeof AppShopRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -80,6 +96,8 @@ export interface FileRoutesById {
   '/_auth': typeof AuthLayoutRouteWithChildren
   '/design-system': typeof DesignSystemRoute
   '/_app/home': typeof AppHomeRoute
+  '/_app/leaderboards': typeof AppLeaderboardsRoute
+  '/_app/shop': typeof AppShopRoute
   '/_auth/sign-in': typeof AuthSignInRoute
   '/_auth/sign-up': typeof AuthSignUpRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -87,9 +105,24 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/design-system' | '/home' | '/sign-in' | '/sign-up' | '/api/auth/$'
+    | '/'
+    | '/design-system'
+    | '/home'
+    | '/leaderboards'
+    | '/shop'
+    | '/sign-in'
+    | '/sign-up'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/design-system' | '/home' | '/sign-in' | '/sign-up' | '/api/auth/$'
+  to:
+    | '/'
+    | '/design-system'
+    | '/home'
+    | '/leaderboards'
+    | '/shop'
+    | '/sign-in'
+    | '/sign-up'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
@@ -97,6 +130,8 @@ export interface FileRouteTypes {
     | '/_auth'
     | '/design-system'
     | '/_app/home'
+    | '/_app/leaderboards'
+    | '/_app/shop'
     | '/_auth/sign-in'
     | '/_auth/sign-up'
     | '/api/auth/$'
@@ -147,6 +182,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppHomeRouteImport
       parentRoute: typeof AppLayoutRoute
     }
+    '/_app/leaderboards': {
+      id: '/_app/leaderboards'
+      path: '/leaderboards'
+      fullPath: '/leaderboards'
+      preLoaderRoute: typeof AppLeaderboardsRouteImport
+      parentRoute: typeof AppLayoutRoute
+    }
+    '/_app/shop': {
+      id: '/_app/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof AppShopRouteImport
+      parentRoute: typeof AppLayoutRoute
+    }
     '/_auth/sign-in': {
       id: '/_auth/sign-in'
       path: '/sign-in'
@@ -173,10 +222,14 @@ declare module '@tanstack/react-router' {
 
 interface AppLayoutRouteChildren {
   AppHomeRoute: typeof AppHomeRoute
+  AppLeaderboardsRoute: typeof AppLeaderboardsRoute
+  AppShopRoute: typeof AppShopRoute
 }
 
 const AppLayoutRouteChildren: AppLayoutRouteChildren = {
   AppHomeRoute: AppHomeRoute,
+  AppLeaderboardsRoute: AppLeaderboardsRoute,
+  AppShopRoute: AppShopRoute,
 }
 
 const AppLayoutRouteWithChildren = AppLayoutRoute._addFileChildren(

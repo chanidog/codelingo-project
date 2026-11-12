@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
 import { ModeToggle } from '#/components/mode-toggle'
+import { Avatar, AvatarFallback } from '#/components/ui/avatar'
 import { Button } from '#/components/ui/button'
 import {
   Field,
@@ -12,7 +13,14 @@ import {
 import { Input } from '#/components/ui/input'
 import { Label } from '#/components/ui/label'
 import { Separator } from '#/components/ui/separator'
+import { Skeleton } from '#/components/ui/skeleton'
 import { Spinner } from '#/components/ui/spinner'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '#/components/ui/tooltip'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -42,6 +50,17 @@ const colorTokens = [
   'destructive',
   'border',
   'ring',
+]
+
+const sidebarColorTokens = [
+  'sidebar',
+  'sidebar-foreground',
+  'sidebar-primary',
+  'sidebar-primary-foreground',
+  'sidebar-accent',
+  'sidebar-accent-foreground',
+  'sidebar-border',
+  'sidebar-ring',
 ]
 
 const buttonVariants = [
@@ -95,6 +114,18 @@ function DesignSystem() {
         <h2 className="text-2xl font-semibold">Colors</h2>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
           {colorTokens.map((token) => (
+            <div key={token} className="space-y-2">
+              <div
+                className="border-border h-12 w-full rounded-md border"
+                style={{ backgroundColor: `var(--${token})` }}
+              />
+              <p className="text-muted-foreground font-mono text-xs">{token}</p>
+            </div>
+          ))}
+        </div>
+        <h3 className="text-lg font-medium">Sidebar</h3>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          {sidebarColorTokens.map((token) => (
             <div key={token} className="space-y-2">
               <div
                 className="border-border h-12 w-full rounded-md border"
@@ -171,7 +202,6 @@ function DesignSystem() {
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Labels</h2>
-        <h2 className="text-2xl font-semibold">Labels</h2>
         <div className="space-y-3">
           <Label htmlFor="design-system-label">Email</Label>
           <Label className="text-muted-foreground">Muted label</Label>
@@ -230,6 +260,56 @@ function DesignSystem() {
 
           <FieldSeparator />
         </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold">Avatar</h2>
+        <div className="flex flex-wrap items-center gap-4">
+          <Avatar>
+            <AvatarFallback>CL</AvatarFallback>
+          </Avatar>
+          <Avatar size="sm">
+            <AvatarFallback>SM</AvatarFallback>
+          </Avatar>
+          <Avatar size="lg">
+            <AvatarFallback>LG</AvatarFallback>
+          </Avatar>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold">Skeleton</h2>
+        <div className="max-w-md space-y-3">
+          <Skeleton className="h-4 w-3/4" />
+          <Skeleton className="h-4 w-1/2" />
+          <div className="flex items-center gap-3">
+            <Skeleton className="size-10 rounded-full" />
+            <div className="flex-1 space-y-2">
+              <Skeleton className="h-3 w-1/3" />
+              <Skeleton className="h-3 w-1/2" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold">Tooltip</h2>
+        <TooltipProvider>
+          <div className="flex flex-wrap items-center gap-3">
+            <Tooltip>
+              <TooltipTrigger render={<Button variant="outline" />}>
+                Hover me
+              </TooltipTrigger>
+              <TooltipContent>Tooltip content</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger render={<Button variant="outline" />}>
+                Right side
+              </TooltipTrigger>
+              <TooltipContent side="right">Appears on the right</TooltipContent>
+            </Tooltip>
+          </div>
+        </TooltipProvider>
       </section>
 
       <section className="space-y-4">
