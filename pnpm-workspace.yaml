@@ -23,8 +23,6 @@ permissions:
     skills: true
   '@tanstack/react-table':
     skills: true
-  dotenv:
-    skills: true
   drizzle-kit:
     skills: true
 catalog:
