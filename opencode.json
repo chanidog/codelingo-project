@@ -3,8 +3,23 @@
     "servers": {
       "drizzle": {
         "type": "local",
-        "command": ["pnpm", "exec", "drizzle-kit", "mcp"]
-      }
+        "command": [
+          "pnpm",
+          "exec",
+          "drizzle-kit",
+          "mcp"
+        ]
+      },
+      "shadcn": {
+        "type": "local",
+        "command": [
+          "pnpm",
+          "exec",
+          "shadcn",
+          "mcp"
+        ],
+    },
     }
-  }
+  },
+  "$schema": "https://opencode.ai/config.json"
 }
