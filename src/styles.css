@@ -3,6 +3,7 @@
 
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import '@bprogress/core/css';
 @import '@fontsource-variable/nunito';
 @import '@fontsource-variable/jetbrains-mono';
 
@@ -34,6 +35,9 @@
   --chart-4: oklch(0.5547 0.2503 297.02);
   --chart-5: oklch(0.6023 0.0981 201.1);
   --radius: 0.875rem;
+  --bprogress-color: var(--primary);
+  --bprogress-height: 2px;
+  --bprogress-box-shadow: none;
   --sidebar: oklch(0.9335 0.0087 264.52);
   --sidebar-foreground: oklch(0.4355 0.043 279.33);
   --sidebar-primary: oklch(0.682 0.145 235.382);

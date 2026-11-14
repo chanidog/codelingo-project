@@ -9,6 +9,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 
 import { ThemeProvider } from '#/components/theme-provider'
+import { NavProgress } from '#/components/nav-progress'
 
 import appCss from '../styles.css?url'
 
@@ -51,6 +52,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <ThemeProvider defaultTheme="system" storageKey="theme">
+          <NavProgress />
           {children}
         </ThemeProvider>
         <TanStackDevtools
