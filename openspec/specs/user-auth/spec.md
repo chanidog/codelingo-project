@@ -80,3 +80,17 @@ Social sign-in entry points SHALL NOT start an authentication flow until OAuth s
 
 - **WHEN** a visitor activates a Google or Facebook sign-in button
 - **THEN** no authentication request is made and the visitor stays on the auth page
+
+### Requirement: Session lookups are cached briefly
+
+Session validation for protected routes SHALL be served from a short-lived signed cookie cache so navigation does not query the database on every transition. The cache MUST expire within 60 seconds.
+
+#### Scenario: Repeated navigation
+
+- **WHEN** an authenticated user navigates between protected routes within the cache window
+- **THEN** the route guard resolves the session without a database lookup
+
+#### Scenario: Revocation delay
+
+- **WHEN** a session is revoked on another device
+- **THEN** this application may continue to accept the cached session until the cache expires, at most 60 seconds
