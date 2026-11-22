@@ -10,6 +10,7 @@ import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 
 import { ThemeProvider } from '#/components/theme-provider'
 import { NavProgress } from '#/components/nav-progress'
+import { TooltipProvider } from '#/components/ui/tooltip.tsx'
 
 import appCss from '../styles.css?url'
 
@@ -52,8 +53,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <ThemeProvider defaultTheme="system" storageKey="theme">
-          <NavProgress />
-          {children}
+          <TooltipProvider>
+            <NavProgress />
+            {children}
+          </TooltipProvider>
         </ThemeProvider>
         <TanStackDevtools
           eventBusConfig={{ connectToServerBus: true }}
