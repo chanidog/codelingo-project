@@ -26,7 +26,7 @@
   --accent-foreground: oklch(0.4355 0.043 279.33);
   --destructive: oklch(0.625 0.197 20.272);
   --destructive-foreground: oklch(0.9578 0.0058 264.53);
-  --border: oklch(0.922 0.005 325.62);
+  --border: oklch(0.758 0.02 273.154);
   --input: oklch(0.8083 0.0174 271.2);
   --ring: oklch(0.708 0.024 274.601);
   --chart-1: oklch(0.5586 0.2255 262.09);
@@ -44,7 +44,7 @@
   --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: oklch(0.8575 0.0145 268.48);
   --sidebar-accent-foreground: oklch(0.4355 0.043 279.33);
-  --sidebar-border: oklch(0.922 0.005 325.62);
+  --sidebar-border: oklch(0.758 0.02 273.154);
   --sidebar-ring: oklch(0.711 0.019 323.02);
 }
 
@@ -55,17 +55,17 @@
   --card-foreground: oklch(0.8619 0.0526 273.35);
   --popover: oklch(0.3291 0.0324 274.76);
   --popover-foreground: oklch(0.8619 0.0526 273.35);
-  --primary: oklch(0.742 0.1044 265.66);
-  --primary-foreground: oklch(0.3291 0.0324 274.76);
-  --secondary: oklch(0.8124 0.1071 133.39);
-  --secondary-foreground: oklch(0.3291 0.0324 274.76);
+  --primary: oklch(0.6594 0.09 267.482);
+  --primary-foreground: oklch(0.8619 0.0526 273.35);
+  --secondary: oklch(0.7157 0.0921 161.665);
+  --secondary-foreground: oklch(0.8619 0.0526 273.35);
   --muted: oklch(0.2973 0.0294 276.21);
   --muted-foreground: oklch(0.7524 0.0483 274.47);
   --accent: oklch(0.3949 0.0342 275.9);
   --accent-foreground: oklch(0.8619 0.0526 273.35);
-  --destructive: oklch(0.7646 0.0976 17.18);
-  --destructive-foreground: oklch(0.3291 0.0324 274.76);
-  --border: oklch(1 0 0 / 10%);
+  --destructive: oklch(0.6775 0.0845 356.693);
+  --destructive-foreground: oklch(0.8619 0.0526 273.35);
+  --border: oklch(0.5211 0.0386 274);
   --input: oklch(0.4601 0.0367 272.97);
   --ring: oklch(0.581 0.042 275.198);
   --chart-1: oklch(0.742 0.1044 265.66);
@@ -79,8 +79,8 @@
   --sidebar-primary-foreground: oklch(0.3291 0.0324 274.76);
   --sidebar-accent: oklch(0.3949 0.0342 275.9);
   --sidebar-accent-foreground: oklch(0.8619 0.0526 273.35);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.542 0.034 322.5);
+  --sidebar-border: oklch(0.5211 0.0386 274);
+  --sidebar-ring: oklch(0.8099 0.0759 283.74);
 }
 
 @theme inline {
