@@ -39,6 +39,7 @@
     "@tanstack/ai-ollama": "1.1.1",
     "@tanstack/ai-openai": "1.1.1",
     "@tanstack/ai-react": "1.0.2",
+    "@tanstack/markdown": "0.0.13",
     "@tanstack/match-sorter-utils": "9.2.6",
     "@tanstack/react-devtools": "0.10.14",
     "@tanstack/react-form-start": "1.33.5",

@@ -19,6 +19,8 @@ const buttonVariants = cva(
           'bg-secondary text-secondary-foreground hover:bg-[color-mix(in_srgb,var(--secondary),white_20%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground border-[oklch(from_var(--secondary)_calc(l_-_0.16)_c_h)] border-0 border-b-4 active:border-b-0 focus-visible:border-secondary/40 focus-visible:border-b-[oklch(from_var(--secondary)_calc(l_-_0.16)_c_h)] focus-visible:ring-secondary/20 dark:focus-visible:ring-secondary/40',
         'secondary-outline':
           'bg-transparent text-secondary border-0 hover:bg-border/50 aria-expanded:bg-background aria-expanded:text-secondary focus-visible:border-secondary/40 focus-visible:ring-secondary/20 dark:focus-visible:ring-secondary/40',
+        locked:
+          'bg-lesson-locked text-lesson-locked-foreground aria-expanded:bg-lesson-locked aria-expanded:text-lesson-locked-foreground border-[oklch(from_var(--lesson-locked)_calc(l_-_0.16)_c_h)] border-0 border-b-4 focus-visible:border-lesson-locked/40 focus-visible:border-b-[oklch(from_var(--lesson-locked)_calc(l_-_0.16)_c_h)] focus-visible:ring-lesson-locked/20 dark:focus-visible:ring-lesson-locked/40',
         ghost:
           'bg-transparent border-0 hover:bg-border/50 hover:text-foreground aria-expanded:bg-background aria-expanded:text-foreground',
         destructive:

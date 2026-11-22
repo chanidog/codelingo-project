@@ -13,12 +13,16 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppLayoutRouteImport } from './routes/_app/layout'
 import { Route as AuthLayoutRouteImport } from './routes/_auth/layout'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
-import { Route as AppHomeRouteImport } from './routes/_app/home'
+import { Route as AppHomeLayoutRouteImport } from './routes/_app/home/layout'
 import { Route as AppLeaderboardsRouteImport } from './routes/_app/leaderboards'
 import { Route as AppShopRouteImport } from './routes/_app/shop'
 import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
 import { Route as AuthSignUpRouteImport } from './routes/_auth/sign-up'
+import { Route as AppHomeIndexRouteImport } from './routes/_app/home/index'
+import { Route as AppHomeCourseInfoRouteImport } from './routes/_app/home/course-info'
+import { Route as AppHomeCoursesRouteImport } from './routes/_app/home_.courses'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as AppHomeUnitNotesUnitIdRouteImport } from './routes/_app/home/unit-notes.$unitId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -38,7 +42,7 @@ const DesignSystemRoute = DesignSystemRouteImport.update({
   path: '/design-system',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppHomeRoute = AppHomeRouteImport.update({
+const AppHomeLayoutRoute = AppHomeLayoutRouteImport.update({
   id: '/home',
   path: '/home',
   getParentRoute: () => AppLayoutRoute,
@@ -63,31 +67,58 @@ const AuthSignUpRoute = AuthSignUpRouteImport.update({
   path: '/sign-up',
   getParentRoute: () => AuthLayoutRoute,
 } as any)
+const AppHomeIndexRoute = AppHomeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppHomeLayoutRoute,
+} as any)
+const AppHomeCourseInfoRoute = AppHomeCourseInfoRouteImport.update({
+  id: '/course-info',
+  path: '/course-info',
+  getParentRoute: () => AppHomeLayoutRoute,
+} as any)
+const AppHomeCoursesRoute = AppHomeCoursesRouteImport.update({
+  id: '/home_/courses',
+  path: '/home/courses',
+  getParentRoute: () => AppLayoutRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppHomeUnitNotesUnitIdRoute = AppHomeUnitNotesUnitIdRouteImport.update({
+  id: '/unit-notes/$unitId',
+  path: '/unit-notes/$unitId',
+  getParentRoute: () => AppHomeLayoutRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/design-system': typeof DesignSystemRoute
-  '/home': typeof AppHomeRoute
+  '/home': typeof AppHomeLayoutRouteWithChildren
   '/leaderboards': typeof AppLeaderboardsRoute
   '/shop': typeof AppShopRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
+  '/home/course-info': typeof AppHomeCourseInfoRoute
+  '/home/courses': typeof AppHomeCoursesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/home/': typeof AppHomeIndexRoute
+  '/home/unit-notes/$unitId': typeof AppHomeUnitNotesUnitIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/design-system': typeof DesignSystemRoute
-  '/home': typeof AppHomeRoute
   '/leaderboards': typeof AppLeaderboardsRoute
   '/shop': typeof AppShopRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
+  '/home/course-info': typeof AppHomeCourseInfoRoute
+  '/home/courses': typeof AppHomeCoursesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/home': typeof AppHomeIndexRoute
+  '/home/unit-notes/$unitId': typeof AppHomeUnitNotesUnitIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -95,12 +126,16 @@ export interface FileRoutesById {
   '/_app': typeof AppLayoutRouteWithChildren
   '/_auth': typeof AuthLayoutRouteWithChildren
   '/design-system': typeof DesignSystemRoute
-  '/_app/home': typeof AppHomeRoute
+  '/_app/home': typeof AppHomeLayoutRouteWithChildren
   '/_app/leaderboards': typeof AppLeaderboardsRoute
   '/_app/shop': typeof AppShopRoute
   '/_auth/sign-in': typeof AuthSignInRoute
   '/_auth/sign-up': typeof AuthSignUpRoute
+  '/_app/home/course-info': typeof AppHomeCourseInfoRoute
+  '/_app/home_/courses': typeof AppHomeCoursesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_app/home/': typeof AppHomeIndexRoute
+  '/_app/home/unit-notes/$unitId': typeof AppHomeUnitNotesUnitIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -112,17 +147,24 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sign-in'
     | '/sign-up'
+    | '/home/course-info'
+    | '/home/courses'
     | '/api/auth/$'
+    | '/home/'
+    | '/home/unit-notes/$unitId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/design-system'
-    | '/home'
     | '/leaderboards'
     | '/shop'
     | '/sign-in'
     | '/sign-up'
+    | '/home/course-info'
+    | '/home/courses'
     | '/api/auth/$'
+    | '/home'
+    | '/home/unit-notes/$unitId'
   id:
     | '__root__'
     | '/'
@@ -134,7 +176,11 @@ export interface FileRouteTypes {
     | '/_app/shop'
     | '/_auth/sign-in'
     | '/_auth/sign-up'
+    | '/_app/home/course-info'
+    | '/_app/home_/courses'
     | '/api/auth/$'
+    | '/_app/home/'
+    | '/_app/home/unit-notes/$unitId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -179,7 +225,7 @@ declare module '@tanstack/react-router' {
       id: '/_app/home'
       path: '/home'
       fullPath: '/home'
-      preLoaderRoute: typeof AppHomeRouteImport
+      preLoaderRoute: typeof AppHomeLayoutRouteImport
       parentRoute: typeof AppLayoutRoute
     }
     '/_app/leaderboards': {
@@ -210,6 +256,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSignUpRouteImport
       parentRoute: typeof AuthLayoutRoute
     }
+    '/_app/home/': {
+      id: '/_app/home/'
+      path: '/'
+      fullPath: '/home/'
+      preLoaderRoute: typeof AppHomeIndexRouteImport
+      parentRoute: typeof AppHomeLayoutRoute
+    }
+    '/_app/home/course-info': {
+      id: '/_app/home/course-info'
+      path: '/course-info'
+      fullPath: '/home/course-info'
+      preLoaderRoute: typeof AppHomeCourseInfoRouteImport
+      parentRoute: typeof AppHomeLayoutRoute
+    }
+    '/_app/home_/courses': {
+      id: '/_app/home_/courses'
+      path: '/home/courses'
+      fullPath: '/home/courses'
+      preLoaderRoute: typeof AppHomeCoursesRouteImport
+      parentRoute: typeof AppLayoutRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -217,19 +284,44 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/home/unit-notes/$unitId': {
+      id: '/_app/home/unit-notes/$unitId'
+      path: '/unit-notes/$unitId'
+      fullPath: '/home/unit-notes/$unitId'
+      preLoaderRoute: typeof AppHomeUnitNotesUnitIdRouteImport
+      parentRoute: typeof AppHomeLayoutRoute
+    }
   }
 }
 
+interface AppHomeLayoutRouteChildren {
+  AppHomeCourseInfoRoute: typeof AppHomeCourseInfoRoute
+  AppHomeIndexRoute: typeof AppHomeIndexRoute
+  AppHomeUnitNotesUnitIdRoute: typeof AppHomeUnitNotesUnitIdRoute
+}
+
+const AppHomeLayoutRouteChildren: AppHomeLayoutRouteChildren = {
+  AppHomeCourseInfoRoute: AppHomeCourseInfoRoute,
+  AppHomeIndexRoute: AppHomeIndexRoute,
+  AppHomeUnitNotesUnitIdRoute: AppHomeUnitNotesUnitIdRoute,
+}
+
+const AppHomeLayoutRouteWithChildren = AppHomeLayoutRoute._addFileChildren(
+  AppHomeLayoutRouteChildren,
+)
+
 interface AppLayoutRouteChildren {
-  AppHomeRoute: typeof AppHomeRoute
+  AppHomeLayoutRoute: typeof AppHomeLayoutRouteWithChildren
   AppLeaderboardsRoute: typeof AppLeaderboardsRoute
   AppShopRoute: typeof AppShopRoute
+  AppHomeCoursesRoute: typeof AppHomeCoursesRoute
 }
 
 const AppLayoutRouteChildren: AppLayoutRouteChildren = {
-  AppHomeRoute: AppHomeRoute,
+  AppHomeLayoutRoute: AppHomeLayoutRouteWithChildren,
   AppLeaderboardsRoute: AppLeaderboardsRoute,
   AppShopRoute: AppShopRoute,
+  AppHomeCoursesRoute: AppHomeCoursesRoute,
 }
 
 const AppLayoutRouteWithChildren = AppLayoutRoute._addFileChildren(
