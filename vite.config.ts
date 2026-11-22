@@ -8,7 +8,6 @@ import viteReact, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
-import neon from './neon-vite-plugin.ts'
 
 const config = defineConfig({
   staged: {
@@ -273,7 +272,6 @@ const config = defineConfig({
   plugins: lazyPlugins(() => [
     devtools(),
     nitro({ rollupConfig: { external: [/^@sentry\//] } }),
-    neon,
     tailwindcss(),
     tanstackStart({ router: { routeToken: 'layout' } }),
     viteReact(),

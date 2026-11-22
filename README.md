@@ -150,14 +150,12 @@ Then run migrations:
 pnpm dlx @better-auth/cli migrate
 ```
 
-## Setting up Neon
+## Database setup
 
-When running the `dev` command, `vite-plugin-neon-new` will identify there is not a database setup. It will then create and seed a claimable database.
-
-It is the same process as [Neon Launchpad](https://neon.new).
-
-> [!IMPORTANT]  
-> Claimable databases expire in 72 hours.
+Copy `.env.example` to `.env.local` and set `DATABASE_URL` to a Postgres
+connection string (Neon or a local database). Scripts load `.env.local`
+with [dotenvx](https://dotenvx.com/docs), so `pnpm dev`, `pnpm db:*`, and
+`pnpm auth:generate` all see the same values.
 
 ## Routing
 
