@@ -6,19 +6,19 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "dev": "vp dev --port 3000",
+    "dev": "dotenvx run -f .env.local -- vp dev --port 3000",
     "generate-routes": "tsr generate",
     "build": "vp build",
-    "preview": "vp preview",
+    "preview": "dotenvx run -f .env.local -- vp preview",
     "lint": "vp lint",
     "format": "vp fmt . && vp lint --fix",
     "check": "vp fmt --check .",
-    "auth:generate": "better-auth generate --output ./src/db/schema/auth.ts --yes",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:push": "drizzle-kit push",
-    "db:pull": "drizzle-kit pull",
-    "db:studio": "drizzle-kit studio",
+    "auth:generate": "dotenvx run -f .env.local -- better-auth generate --output ./src/db/schema/auth.ts --yes",
+    "db:generate": "dotenvx run -f .env.local -- drizzle-kit generate",
+    "db:migrate": "dotenvx run -f .env.local -- drizzle-kit migrate",
+    "db:push": "dotenvx run -f .env.local -- drizzle-kit push",
+    "db:pull": "dotenvx run -f .env.local -- drizzle-kit pull",
+    "db:studio": "dotenvx run -f .env.local -- drizzle-kit studio",
     "prepare": "vp config"
   },
   "dependencies": {
@@ -68,6 +68,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@dotenvx/dotenvx": "^2.38.2",
     "@rolldown/plugin-babel": "^0.3.1",
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/devtools-a11y": "^0.2.3",
