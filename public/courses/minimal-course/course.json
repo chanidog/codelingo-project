@@ -1,0 +1,1292 @@
+{
+  "formatVersion": 1,
+  "id": "minimal-course",
+  "revision": 5,
+  "title": "Minimal Course",
+  "logo": "/courses/minimal-course/logo.svg",
+  "courseInfoPath": "/courses/minimal-course/course-info.md",
+  "units": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "notesPath": "/courses/minimal-course/units/foundations/notes.md",
+      "lessons": [
+        {
+          "id": "what-you-will-learn",
+          "title": "What You’ll Learn",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "key-terms",
+          "title": "Key Terms",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "first-principles",
+          "title": "First Principles",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "common-examples",
+          "title": "Common Examples",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit-review",
+          "title": "Unit Review",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core-concepts",
+      "title": "Core Concepts",
+      "notesPath": "/courses/minimal-course/units/core-concepts/notes.md",
+      "lessons": [
+        {
+          "id": "concept-one",
+          "title": "Concept One",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "concept-two",
+          "title": "Concept Two",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "how-they-connect",
+          "title": "How They Connect",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "worked-examples",
+          "title": "Worked Examples",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "concept-practice",
+          "title": "Concept Practice",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-concepts-review",
+          "title": "Unit Review",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "putting-it-together",
+      "title": "Putting It Together",
+      "notesPath": "/courses/minimal-course/units/putting-it-together/notes.md",
+      "lessons": [
+        {
+          "id": "a-guided-example",
+          "title": "A Guided Example",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "applying-the-ideas",
+          "title": "Applying the Ideas",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "practice-scenarios",
+          "title": "Practice Scenarios",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent-practice",
+      "title": "Independent Practice",
+      "notesPath": "/courses/minimal-course/units/independent-practice/notes.md",
+      "lessons": [
+        {
+          "id": "practice-without-prompts",
+          "title": "Practice Without Prompts",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "transfer-to-new-examples",
+          "title": "Transfer to New Examples",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "check-your-understanding",
+          "title": "Check Your Understanding",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refine-your-approach",
+          "title": "Refine Your Approach",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plan-your-next-step",
+          "title": "Plan Your Next Step",
+          "quizzes": [
+            {
+              "id": "quiz-1",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-2",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            },
+            {
+              "id": "quiz-3",
+              "questions": [
+                {
+                  "id": "question-1"
+                },
+                {
+                  "id": "question-2"
+                },
+                {
+                  "id": "question-3"
+                },
+                {
+                  "id": "question-4"
+                },
+                {
+                  "id": "question-5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

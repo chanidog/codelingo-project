@@ -1,13 +1,21 @@
 // vp migrate: merged .oxlintrc.json (25f39657e8e0509b0a576e70a6f642f9).
 import { defineConfig, lazyPlugins } from 'vite-plus'
 import { devtools } from '@tanstack/devtools-vite'
+import type { Plugin } from 'vite-plus'
 
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+import { validateCourseCatalog } from './scripts/validate-course-catalog'
 
 import viteReact, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
+
+const courseCatalogValidation: Plugin = {
+  name: 'codelingo-course-catalog-validation',
+  apply: 'build',
+  buildStart: validateCourseCatalog,
+}
 
 const config = defineConfig({
   staged: {
@@ -270,6 +278,7 @@ const config = defineConfig({
   },
   resolve: { tsconfigPaths: true },
   plugins: lazyPlugins(() => [
+    courseCatalogValidation,
     devtools(),
     nitro({ rollupConfig: { external: [/^@sentry\//] } }),
     tailwindcss(),
