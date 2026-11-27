@@ -9,6 +9,7 @@ import {
   StarIcon,
 } from 'lucide-react'
 
+import { Badge } from '#/components/ui/badge.tsx'
 import { Button } from '#/components/ui/button.tsx'
 import { Card, CardHeader, CardTitle } from '#/components/ui/card.tsx'
 import {
@@ -197,8 +198,11 @@ function HomePage() {
                           sideOffset={isUnlocked ? 16 : 4}
                         >
                           <PopoverHeader className="gap-1">
-                            <PopoverTitle className="text-lg font-semibold">
+                            <PopoverTitle className="flex items-center gap-2 text-lg font-semibold">
                               Lesson {lessonIndex + 1}
+                              {isLocked ? (
+                                <Badge variant="locked">Locked</Badge>
+                              ) : null}
                             </PopoverTitle>
                             <PopoverDescription className="text-foreground text-base">
                               {lesson.title}
