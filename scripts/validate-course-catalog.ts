@@ -50,7 +50,7 @@ export async function validateCourseCatalog() {
       )
     }
 
-    if (entry.logo !== expectedLogoPath) {
+    if (entry.logo && entry.logo !== expectedLogoPath) {
       throw new Error(`${entry.id} must use logo path ${expectedLogoPath}.`)
     }
 
@@ -67,12 +67,14 @@ export async function validateCourseCatalog() {
       )
     }
 
-    const logoPath = resolvePublicPath(manifest.logo)
+    if (manifest.logo) {
+      const logoPath = resolvePublicPath(manifest.logo)
 
-    try {
-      await access(logoPath)
-    } catch {
-      throw new Error(`Missing course logo for ${entry.id}: ${logoPath}`)
+      try {
+        await access(logoPath)
+      } catch {
+        throw new Error(`Missing course logo for ${entry.id}: ${logoPath}`)
+      }
     }
 
     if (manifest.courseInfoPath) {

@@ -122,7 +122,7 @@ export const courseManifestSchema = z.strictObject({
   id: courseIdSchema,
   revision: z.number().int().positive(),
   title: z.string().min(1).max(120),
-  logo: courseLogoSchema,
+  logo: courseLogoSchema.optional(),
   courseInfoPath: courseInfoPathSchema.optional(),
   units: unitsSchema,
 })
@@ -130,7 +130,7 @@ export const courseManifestSchema = z.strictObject({
 export const courseCatalogEntrySchema = z.strictObject({
   id: courseIdSchema,
   title: z.string().min(1).max(120),
-  logo: courseLogoSchema,
+  logo: courseLogoSchema.optional(),
   manifestPath: manifestPathSchema,
 })
 

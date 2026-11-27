@@ -4,7 +4,6 @@
     {
       "id": "minimal-course",
       "title": "Minimal Course",
-      "logo": "/courses/minimal-course/logo.svg",
       "manifestPath": "/courses/minimal-course/course.json"
     }
   ]

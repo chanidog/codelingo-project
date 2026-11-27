@@ -58,7 +58,7 @@ export function CourseCard({
       </CardHeader>
       <CardContent className="flex min-h-48 items-center justify-center px-5 pt-0 pb-6">
         <img
-          src={course.logo}
+          src={course.logo ?? '/book-open.svg'}
           alt=""
           width={128}
           height={128}

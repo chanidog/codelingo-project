@@ -25,6 +25,11 @@ The system SHALL present one account-wide stats set with streak `0`, points `0`,
 - **WHEN** the user reloads the application
 - **THEN** the same hardcoded defaults are shown
 
+#### Scenario: No active course
+
+- **WHEN** an authenticated user has no active course
+- **THEN** streak, points, and health remain visible alongside the course-selection control
+
 ### Requirement: Each stat has an independent placeholder action
 
 Streak, points, and health SHALL each render as a separate focusable ghost button. Activating a stat button SHALL NOT navigate, change state, or open another view in v1.
@@ -41,7 +46,7 @@ Streak, points, and health SHALL each render as a separate focusable ghost butto
 
 ### Requirement: Stat values are communicated accessibly
 
-Each stat SHALL show a distinct fire, star, or heart icon beside its visible value. The system SHALL provide an accessible name that includes the stat name and value; health SHALL include the maximum only in its accessible name.
+Each stat SHALL show a distinct fire, premium-gem, or heart icon beside its visible value. The system SHALL provide an accessible name that includes the stat name and value; health SHALL include the maximum only in its accessible name.
 
 #### Scenario: Screen reader labels
 
@@ -52,6 +57,11 @@ Each stat SHALL show a distinct fire, star, or heart icon beside its visible val
 
 - **WHEN** the health stat is displayed
 - **THEN** the visible value is `5` without a visible `/5` suffix
+
+#### Scenario: Stat foreground colors
+
+- **WHEN** the stats are displayed
+- **THEN** streak uses the active palette's yellow foreground, points uses sky, and health uses maroon
 
 ### Requirement: Stats use recognizable non-color-only presentation
 

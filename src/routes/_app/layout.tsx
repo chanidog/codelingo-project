@@ -14,6 +14,7 @@ import { getSession } from '#/lib/session.functions.ts'
 import { useAppSession } from '#/hooks/use-app-session'
 
 import { AppSidebar } from './-components/app-sidebar.tsx'
+import { CourseStatusBar } from './home/-components/course-status-bar.tsx'
 
 const getSidebarOpen = createIsomorphicFn()
   .server(() => getCookie('sidebar_state') !== 'false')
@@ -58,9 +59,10 @@ function RouteComponent() {
             orientation="vertical"
             className="mr-2 data-vertical:h-4 data-vertical:self-auto"
           />
+          <CourseStatusBar />
         </header>
         <ScrollArea className="min-h-0 flex-1">
-          <div className="flex min-h-full flex-col gap-4 p-4 pt-0">
+          <div className="@container flex min-h-full flex-col gap-4 p-4 pt-0">
             <Outlet />
           </div>
         </ScrollArea>

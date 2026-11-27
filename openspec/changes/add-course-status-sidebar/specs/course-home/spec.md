@@ -2,53 +2,54 @@
 
 ## ADDED Requirements
 
-### Requirement: Course home reserves a desktop status sidebar
+### Requirement: Header status controls use active course identity
 
-At `lg` and above, the course home SHALL use a wider shell while preserving the lesson column at `max-w-xl`. A `w-48` status sidebar SHALL sit to the right and remain sticky at `top-24`. Below `lg`, the sidebar SHALL be hidden.
+The course status controls SHALL query the active course and render its logo only when the query succeeds. While hydration or loading is pending, they SHALL show a compact loading skeleton. On error they SHALL render nothing. When no course is active, they SHALL show a dashed-plus control linking to course selection.
 
-#### Scenario: Desktop layout
+#### Scenario: Active course is ready
 
-- **WHEN** an authenticated user opens the course home at `lg` or above
-- **THEN** the lesson path remains `max-w-xl` and the status sidebar appears to its right
+- **WHEN** the active-course query succeeds
+- **THEN** the status controls show the active course logo
 
-#### Scenario: Narrow layout
+#### Scenario: Active course is loading
 
-- **WHEN** the viewport is below `lg`
-- **THEN** the status sidebar is not rendered and the lesson path uses the available width
+- **WHEN** hydration or the active-course query is pending
+- **THEN** a compact status skeleton appears in the header
 
-#### Scenario: Scroll the course home
+#### Scenario: No active course is available
 
-- **WHEN** the user scrolls a long course home
-- **THEN** the status sidebar remains sticky while the lesson path scrolls
+- **WHEN** the query succeeds without a course
+- **THEN** a dashed-plus course-selection control appears in the header
 
-### Requirement: Status sidebar presents course identity and global stats
+#### Scenario: Active course query fails
 
-After the active course loads, the system SHALL render a `Course status` landmark with no visible heading. Its controls SHALL be ordered top-to-bottom as course logo, streak, points, and health.
-
-#### Scenario: Course is loading
-
-- **WHEN** the active course is still loading
-- **THEN** the status sidebar is absent
-
-#### Scenario: Course is ready
-
-- **WHEN** the active course finishes loading
-- **THEN** the sidebar shows the course logo followed by streak, points, and health
+- **WHEN** the active-course query fails
+- **THEN** the course status controls are absent
 
 ### Requirement: Course logo control opens course information
 
-The sidebar’s course-logo control SHALL be a full-width ghost button containing only the 32px active-course logo. It SHALL link to `/home/course-info` and expose the accessible name “Course information”.
+The course-logo control SHALL be a compact ghost button containing only the 32px active-course logo. It SHALL link to `/home/course-info` and expose the accessible name “Course information”.
 
 #### Scenario: Activate the course logo
 
-- **WHEN** the user activates the course-logo button
+- **WHEN** the user activates the course-logo control
 - **THEN** the course information page opens
 
-### Requirement: Status sidebar follows the sidebar theme
+### Requirement: Course home preserves its lesson column width
 
-The status sidebar SHALL use the sidebar surface, foreground, border, accent, and accent-foreground tokens. Its controls SHALL use the ghost-button treatment with sidebar-colored hover states.
+The course home SHALL keep its lesson content full-width below `md` and in a centered `max-w-lg` column from `md` upward. When the available content container is at least 50rem wide, it SHALL render a 16rem right sidebar containing a small placeholder card that is sticky at `top-0`. The sidebar SHALL NOT widen the lesson column.
 
-#### Scenario: Theme changes
+#### Scenario: Open the course home with enough available width
 
-- **WHEN** the user switches between light and dark themes
-- **THEN** the status sidebar colors follow the active sidebar token values
+- **WHEN** an authenticated user opens `/home` with at least 50rem of available content width
+- **THEN** the lesson path remains `max-w-lg` and the right sidebar with its small placeholder card appears at `top-0`
+
+#### Scenario: Open the course home with limited available width
+
+- **WHEN** an authenticated user opens `/home` with less than 50rem of available content width
+- **THEN** the right sidebar is hidden and the lesson path uses the available width
+
+#### Scenario: Cross the sidebar container threshold
+
+- **WHEN** the available content width crosses the 50rem threshold
+- **THEN** the sidebar track and gap collapse smoothly while the fixed-width sidebar slides right and is clipped unless reduced motion is requested

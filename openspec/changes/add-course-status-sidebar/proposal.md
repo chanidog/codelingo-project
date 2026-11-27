@@ -2,18 +2,18 @@
 
 ## Why
 
-The course home has no compact view of the learner’s global streak, points, or health. Adding a desktop-only status sidebar establishes that presentation and the account-wide stats boundary without coupling the UI to unfinished quiz or persistence rules.
+The authenticated app header has no compact view of the learner’s global streak, points, or health. Adding a self-contained status bar establishes that presentation and the account-wide stats boundary without coupling it to unfinished quiz or persistence rules.
 
 ## What Changes
 
-- Add a desktop-only status sidebar to `/home`, hidden below the `lg` breakpoint.
-- Keep the existing lesson path at its current width while expanding the page shell for the sidebar.
-- Show the active course logo plus global streak, points, and health as four stacked ghost buttons.
-- Link the course-logo button to `/home/course-info`; keep the three stat buttons as no-op placeholders.
+- Add a compact status bar to the right side of the existing app header on every authenticated route.
+- Let the status bar query the active course itself, with explicit hydration, loading, error, and empty states.
+- When no course is active, show a dashed-plus control linking to course selection.
+- Show the active course logo plus global streak, points, and health as compact ghost controls.
+- Link the course-logo control to `/home/course-info`; keep the three stat controls as no-op placeholders.
 - Render hardcoded v1 values: streak `0`, points `0`, and health `5`.
-- Vendor local Fluent-style SVG assets for fire, star, and heart, including a custom gradient for Fire.
-- Use sidebar color tokens for the surface, text, border, and hover states.
-- Introduce a global `learning-stats` capability while leaving persistence, mutations, and detailed stats views out of scope.
+- Vendor local Fluent-style SVG assets for fire, premium, and heart, including a custom gradient for Fire.
+- Keep the lesson path full-width below `md`, cap it at `max-w-lg` from `md` upward, and add a 16rem right sidebar with a small placeholder card when the available content container is at least 50rem wide.
 
 ## Capabilities
 
@@ -23,12 +23,13 @@ The course home has no compact view of the learner’s global streak, points, or
 
 ### Modified Capabilities
 
-- `course-home`: Add the desktop status sidebar, responsive layout, course-logo action, and integration with global stats presentation.
+- `course-home`: Provide the active-course logo and course-information destination used by the header status controls.
+- `app-shell`: Present self-contained course status controls globally in the authenticated app header with explicit loading and empty states.
 
 ## Impact
 
-- `src/routes/_app/home/index.tsx` and new home components — responsive layout and status sidebar.
-- `src/lib/learning-stats*` — readonly stats type and hardcoded defaults.
-- `public/fire.svg`, `public/star.svg`, `public/heart.svg` — vendored status icon assets.
-- `src/styles.css` — reuse existing sidebar tokens; no new color tokens expected.
-- `src/routes/design-system.tsx` — optional showcase of the status treatment if a reusable primitive is introduced.
+- `src/routes/_app/layout.tsx` — global header status controls.
+- `src/routes/_app/home/-components/course-status-bar.tsx` — self-querying status controls and loading skeleton.
+- `src/lib/course/queries.ts` — shared active-course query.
+- `src/lib/learning-stats.ts` — readonly stats type and hardcoded defaults.
+- `public/fire.svg`, `public/premium.svg`, `public/heart.svg` — vendored status icon assets.

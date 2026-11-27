@@ -1,9 +1,8 @@
 {
   "formatVersion": 1,
   "id": "minimal-course",
-  "revision": 5,
+  "revision": 1,
   "title": "Minimal Course",
-  "logo": "/courses/minimal-course/logo.svg",
   "courseInfoPath": "/courses/minimal-course/course-info.md",
   "units": [
     {

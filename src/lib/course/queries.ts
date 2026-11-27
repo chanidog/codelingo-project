@@ -16,6 +16,34 @@ import {
   readCourse,
   setActiveCourseId,
 } from '#/lib/course/storage.ts'
+import type { StoredCourse } from '#/lib/course/storage.ts'
+
+export type ActiveCourseLoadResult =
+  | { status: 'ready'; course: StoredCourse }
+  | { status: 'empty' }
+  | { status: 'error'; message: string }
+
+export async function loadActiveCourseResult(): Promise<ActiveCourseLoadResult> {
+  try {
+    const id = getActiveCourseId()
+
+    if (!id) return { status: 'empty' }
+
+    const course = await readCourse(id)
+
+    if (!course) {
+      clearActiveCourseId()
+      return { status: 'empty' }
+    }
+
+    return { status: 'ready', course }
+  } catch {
+    return {
+      status: 'error',
+      message: 'We couldn’t read your active course from this browser.',
+    }
+  }
+}
 
 export const activeCourseQueryOptions = queryOptions({
   queryKey: ['courses', 'active'],
@@ -41,7 +69,7 @@ export const courseCatalogQueryOptions = queryOptions({
   queryKey: ['courses', 'catalog'],
   queryFn: fetchCourseCatalog,
   retry: false,
-  staleTime: Infinity,
+  staleTime: 0,
 })
 
 export function courseMarkdownQueryOptions({

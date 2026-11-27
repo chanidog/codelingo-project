@@ -1,51 +1,27 @@
-import { useQuery } from '@tanstack/react-query'
-import { createFileRoute, Navigate, useHydrated } from '@tanstack/react-router'
+import {
+  createFileRoute,
+  Navigate,
+  useLoaderData,
+} from '@tanstack/react-router'
 
 import { Skeleton } from '#/components/ui/skeleton.tsx'
-import { activeCourseQueryOptions } from '#/lib/course/queries.ts'
 
 import { CoursePage } from './-components/course-page.tsx'
 import { CourseMarkdown } from './-components/course-markdown.tsx'
 
 export const Route = createFileRoute('/_app/home/unit-notes/$unitId')({
+  pendingComponent: UnitNotesLoading,
   component: UnitNotesPage,
 })
 
 function UnitNotesPage() {
   const { unitId } = Route.useParams()
-  const hydrated = useHydrated()
-  const activeCourse = useQuery({
-    ...activeCourseQueryOptions,
-    enabled: hydrated,
-  })
+  const result = useLoaderData({ from: '/_app/home' })
 
-  if (!hydrated || activeCourse.isPending) {
-    return (
-      <CoursePage>
-        <div
-          aria-label="Loading unit notes"
-          aria-busy="true"
-          className="flex min-h-48 items-center justify-center"
-        >
-          <Skeleton className="h-5 w-48" />
-        </div>
-      </CoursePage>
-    )
-  }
+  if (result.status !== 'ready') return null
 
-  if (activeCourse.isError) {
-    return (
-      <CoursePage>
-        <p role="alert" className="text-destructive">
-          We couldn’t read your active course from this browser.
-        </p>
-      </CoursePage>
-    )
-  }
-
-  if (!activeCourse.data) return null
-
-  const unit = activeCourse.data.units.find((item) => item.id === unitId)
+  const course = result.course
+  const unit = course.units.find((item) => item.id === unitId)
 
   if (!unit) {
     return <Navigate to="/home" replace />
@@ -66,11 +42,25 @@ function UnitNotesPage() {
   return (
     <CoursePage>
       <CourseMarkdown
-        courseId={activeCourse.data.id}
-        revision={activeCourse.data.revision}
+        courseId={course.id}
+        revision={course.revision}
         path={unit.notesPath}
         label={`notes for ${unit.title}`}
       />
+    </CoursePage>
+  )
+}
+
+function UnitNotesLoading() {
+  return (
+    <CoursePage>
+      <div
+        aria-label="Loading unit notes"
+        aria-busy="true"
+        className="flex min-h-48 items-center justify-center"
+      >
+        <Skeleton className="h-5 w-48" />
+      </div>
     </CoursePage>
   )
 }

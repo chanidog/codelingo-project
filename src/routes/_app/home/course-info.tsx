@@ -1,50 +1,23 @@
-import { useQuery } from '@tanstack/react-query'
-import { createFileRoute, useHydrated } from '@tanstack/react-router'
+import { createFileRoute, useLoaderData } from '@tanstack/react-router'
 
 import { Skeleton } from '#/components/ui/skeleton.tsx'
-import { activeCourseQueryOptions } from '#/lib/course/queries.ts'
 
 import { CoursePage } from './-components/course-page.tsx'
 import { CourseMarkdown } from './-components/course-markdown.tsx'
 
 export const Route = createFileRoute('/_app/home/course-info')({
+  pendingComponent: CourseInfoLoading,
   component: CourseInfoPage,
 })
 
 function CourseInfoPage() {
-  const hydrated = useHydrated()
-  const activeCourse = useQuery({
-    ...activeCourseQueryOptions,
-    enabled: hydrated,
-  })
+  const result = useLoaderData({ from: '/_app/home' })
 
-  if (!hydrated || activeCourse.isPending) {
-    return (
-      <CoursePage>
-        <div
-          aria-label="Loading course information"
-          aria-busy="true"
-          className="flex min-h-48 items-center justify-center"
-        >
-          <Skeleton className="h-5 w-48" />
-        </div>
-      </CoursePage>
-    )
-  }
+  if (result.status !== 'ready') return null
 
-  if (activeCourse.isError) {
-    return (
-      <CoursePage>
-        <p role="alert" className="text-destructive">
-          We couldn’t read your active course from this browser.
-        </p>
-      </CoursePage>
-    )
-  }
+  const course = result.course
 
-  if (!activeCourse.data) return null
-
-  if (!activeCourse.data.courseInfoPath) {
+  if (!course.courseInfoPath) {
     return (
       <CoursePage>
         <div className="flex min-h-48 items-center justify-center">
@@ -59,11 +32,25 @@ function CourseInfoPage() {
   return (
     <CoursePage>
       <CourseMarkdown
-        courseId={activeCourse.data.id}
-        revision={activeCourse.data.revision}
-        path={activeCourse.data.courseInfoPath}
+        courseId={course.id}
+        revision={course.revision}
+        path={course.courseInfoPath}
         label="course information"
       />
+    </CoursePage>
+  )
+}
+
+function CourseInfoLoading() {
+  return (
+    <CoursePage>
+      <div
+        aria-label="Loading course information"
+        aria-busy="true"
+        className="flex min-h-48 items-center justify-center"
+      >
+        <Skeleton className="h-5 w-48" />
+      </div>
     </CoursePage>
   )
 }
